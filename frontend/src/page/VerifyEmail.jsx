@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   FiArrowRight,
@@ -14,50 +14,105 @@ import api from "../utils/api";
 
 function VerifyEmail() {
   const { token } = useParams();
+  const verificationStarted = useRef(false);
 
   const [loading, setLoading] = useState(true);
   const [verified, setVerified] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    const verifyEmail = async () => {
-      if (!token) {
-        setMessage("Verification token is missing");
-        setLoading(false);
-        return;
-      }
+  // useEffect(() => {
+  //   const verifyEmail = async () => {
+  //     if (!token) {
+  //       setMessage("Verification token is missing");
+  //       setLoading(false);
+  //       return;
+  //     }
 
-      try {
-        const response = await api.get(
-          `/auth/verify-email/${token}`
-        );
+  //     try {
+  //       const response = await api.get(
+  //         `/auth/verify-email/${token}`
+  //       );
 
-        setVerified(true);
-        setMessage(
-          response.data.message ||
-            "Email verified successfully"
-        );
+  //       setVerified(true);
+  //       setMessage(
+  //         response.data.message ||
+  //           "Email verified successfully"
+  //       );
 
-        toast.success(
-          response.data.message ||
-            "Email verified successfully"
-        );
-      } catch (error) {
-        setVerified(false);
+  //       toast.success(
+  //         response.data.message ||
+  //           "Email verified successfully"
+  //       );
+  //     } catch (error) {
+  //       setVerified(false);
 
-        const errorMessage =
-          error.response?.data?.message ||
-          "Email verification failed";
+  //       const errorMessage =
+  //         error.response?.data?.message ||
+  //         "Email verification failed";
 
-        setMessage(errorMessage);
-        toast.error(errorMessage);
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       setMessage(errorMessage);
+  //       toast.error(errorMessage);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    verifyEmail();
-  }, [token]);
+  //   verifyEmail();
+  // }, [token]);
+
+
+
+
+useEffect(() => {
+  if (verificationStarted.current) {
+    return;
+  }
+
+  verificationStarted.current = true;
+
+  const verifyEmail = async () => {
+    if (!token) {
+      setMessage("Verification token is missing");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const response = await api.get(
+        `/auth/verify-email/${token}`
+      );
+
+      setVerified(true);
+
+      setMessage(
+        response.data.message ||
+          "Email verified successfully"
+      );
+
+      toast.success(
+        response.data.message ||
+          "Email verified successfully"
+      );
+
+    } catch (error) {
+      setVerified(false);
+
+      const errorMessage =
+        error.response?.data?.message ||
+        "Email verification failed";
+
+      setMessage(errorMessage);
+      toast.error(errorMessage);
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  verifyEmail();
+}, [token]);
+
+
 
   return (
     <div className="min-h-screen overflow-hidden bg-slate-950 text-slate-100">
