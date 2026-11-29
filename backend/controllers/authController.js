@@ -299,44 +299,6 @@ const uploadProfilePicture = async (req, res) => {
   }
 };
 
-// const verifyEmail = async (req, res) => {
-//   try {
-//     const { token } = req.params;
-
-//     const user = await User.findOne({
-//       verificationToken: token,
-//       verificationTokenExpires: {
-//         $gt: Date.now(),
-//       },
-//     });
-
-//     if (!user) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Invalid or expired verification token",
-//       });
-//     }
-
-//     user.verify = true;
-//     user.verificationToken = "";
-//     user.verificationTokenExpires = null;
-
-//     await user.save();
-
-//     return res.status(200).json({
-//       success: true,
-//       message: "Email verified successfully",
-//     });
-//   } catch (error) {
-//     return handleError(
-//       res,
-//       error,
-//       "Email verification failed"
-//     );
-//   }
-// };
-
-
 const verifyEmail = async (req, res) => {
   try {
     const { token } = req.params;
@@ -352,8 +314,6 @@ const verifyEmail = async (req, res) => {
       });
     }
 
-    // Make verification requests safe to repeat.
-    // If already verified, return success instead of an error.
     if (user.verify) {
       return res.status(200).json({
         success: true,
@@ -379,8 +339,6 @@ const verifyEmail = async (req, res) => {
 
     user.verify = true;
 
-    // Keep the verification token so repeated requests
-    // can recognize that this account is already verified.
 
     user.verificationTokenExpires = null;
 

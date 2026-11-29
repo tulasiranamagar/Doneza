@@ -20,49 +20,6 @@ function VerifyEmail() {
   const [verified, setVerified] = useState(false);
   const [message, setMessage] = useState("");
 
-  // useEffect(() => {
-  //   const verifyEmail = async () => {
-  //     if (!token) {
-  //       setMessage("Verification token is missing");
-  //       setLoading(false);
-  //       return;
-  //     }
-
-  //     try {
-  //       const response = await api.get(
-  //         `/auth/verify-email/${token}`
-  //       );
-
-  //       setVerified(true);
-  //       setMessage(
-  //         response.data.message ||
-  //           "Email verified successfully"
-  //       );
-
-  //       toast.success(
-  //         response.data.message ||
-  //           "Email verified successfully"
-  //       );
-  //     } catch (error) {
-  //       setVerified(false);
-
-  //       const errorMessage =
-  //         error.response?.data?.message ||
-  //         "Email verification failed";
-
-  //       setMessage(errorMessage);
-  //       toast.error(errorMessage);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   verifyEmail();
-  // }, [token]);
-
-
-
-
 useEffect(() => {
   if (verificationStarted.current) {
     return;
